@@ -23,7 +23,10 @@ fi
     cp /root/.profile /config/.profile
 
 # fix permissions (ignore contents of /config/workspace)
-find /config -path /config/workspace -prune -o -exec chown abc:abc {} +
+# The preinstalled extensions (thousands of files) are world-readable, so only their top level is
+# chowned; a recursive chown here makes every start take minutes.
+find /config \( -path /config/workspace -o -path '/config/extensions/*' \) -prune -o -exec chown abc:abc {} +
+find /config/extensions -maxdepth 1 -exec chown abc:abc {} +
 chown abc:abc /config/workspace
 chmod 700 /config/.ssh
 if [ -n "$(ls -A /config/.ssh)" ]; then
