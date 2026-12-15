@@ -7,7 +7,7 @@ Maven, Go and a set of extensions.
 ## Image
 
 ```
-docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v4
+docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v5
 ```
 
 Architecture: `linux/amd64`.
@@ -17,7 +17,7 @@ Architecture: `linux/amd64`.
 ```bash
 docker run -d -p 8443:8443 -e PASSWORD='<choose-a-password>' \
   -v code-server-config:/config \
-  docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v4
+  docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v5
 ```
 
 > **Warning:** without `PASSWORD` or `HASHED_PASSWORD`, code-server starts with
