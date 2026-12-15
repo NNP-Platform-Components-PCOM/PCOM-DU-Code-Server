@@ -7,7 +7,7 @@ Maven, Go and a set of extensions.
 ## Image
 
 ```
-docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v1
+docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v2
 ```
 
 Architecture: `linux/amd64`.
@@ -17,7 +17,7 @@ Architecture: `linux/amd64`.
 ```bash
 docker run -d -p 8443:8443 -e PASSWORD='<choose-a-password>' \
   -v code-server-config:/config \
-  docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v1
+  docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v2
 ```
 
 > **Warning:** without `PASSWORD` or `HASHED_PASSWORD`, code-server starts with
@@ -36,6 +36,19 @@ docker run -d -p 8443:8443 -e PASSWORD='<choose-a-password>' \
 The extensions in `code-server-extension.txt` are installed into
 `/config/extensions`. An empty Docker named volume keeps them; a bind mount or
 Kubernetes volume on `/config` hides them. Each extension has its own license.
+
+## NNP Codegen extension
+
+`nnp-codegen-extn` (command **NNP Codegen**) is preinstalled from the public
+[PCOM-DEV-NNP-Codegen-Extension](https://github.com/NNP-Platform-Components-PCOM/PCOM-DEV-NNP-Codegen-Extension)
+release. No API key is shipped. Run **NNP Codegen: Set API Key** from the
+Command Palette (stored securely, never shown again), or set the environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `NNP_CODEGEN_API_KEY` | LLM API key (used when none is stored) |
+| `NNP_MCP_BASE_URL` | MCP endpoint (default `http://localhost:8000/comp/mcp`) |
+| `NNP_RAG_URL` | RAG endpoint (default `http://localhost:8001/ask`) |
 
 ## Credits and license
 
