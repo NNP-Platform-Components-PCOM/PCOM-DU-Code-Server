@@ -7,7 +7,7 @@ Maven, Go and a set of extensions.
 ## Image
 
 ```
-docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v3
+docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v4
 ```
 
 Architecture: `linux/amd64`.
@@ -17,7 +17,7 @@ Architecture: `linux/amd64`.
 ```bash
 docker run -d -p 8443:8443 -e PASSWORD='<choose-a-password>' \
   -v code-server-config:/config \
-  docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v3
+  docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v4
 ```
 
 > **Warning:** without `PASSWORD` or `HASHED_PASSWORD`, code-server starts with
@@ -43,6 +43,9 @@ Kubernetes volume on `/config` hides them. Each extension has its own license.
 [PCOM-DEV-NNP-Codegen-Extension](https://github.com/NNP-Platform-Components-PCOM/PCOM-DEV-NNP-Codegen-Extension)
 release. No API key is shipped. Run **NNP Codegen: Set API Key** from the
 Command Palette (stored securely, never shown again), or set the environment variables:
+
+Choose the **provider** (`anthropic`, `openai` or `ollama`), URL and model in the editor settings
+(NNP Codegen). For Open WebUI use provider `ollama` and `http://<host>/ollama/api/chat`.
 
 | Variable | Purpose |
 | --- | --- |
