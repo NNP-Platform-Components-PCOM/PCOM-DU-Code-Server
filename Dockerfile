@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.7
 FROM ghcr.io/linuxserver/baseimage-ubuntu:jammy
 
 # set version label
@@ -149,6 +150,13 @@ RUN chmod -R 755 /etc/s6-overlay/s6-rc.d/* /usr/local/bin/*
 # install extensions
 COPY code-server-extension.txt /
 RUN while read -r EXT; do /app/code-server/bin/code-server --extensions-dir /config/extensions --install-extension $EXT; done <code-server-extension.txt
+
+# install the NNP codegen extension from its public GitHub release (checksum verified, no marketplace needed)
+ARG NNP_CODEGEN_VERSION=0.1.0
+ADD --checksum=sha256:9cadd794f4053a39f950ef578cc8e8b2e9cbca12d02a97a0a73c22e34c87c2cf \
+    https://github.com/NNP-Platform-Components-PCOM/PCOM-DEV-NNP-Codegen-Extension/releases/download/v${NNP_CODEGEN_VERSION}/nnp-codegen-extn-${NNP_CODEGEN_VERSION}.vsix /tmp/nnp-codegen-extn.vsix
+RUN /app/code-server/bin/code-server --extensions-dir /config/extensions --install-extension /tmp/nnp-codegen-extn.vsix \
+ && rm -f /tmp/nnp-codegen-extn.vsix
 
 # ports and volumes
 EXPOSE 8443
