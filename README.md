@@ -7,7 +7,7 @@ Maven, Go and a set of extensions.
 ## Image
 
 ```
-docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v2
+docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v3
 ```
 
 Architecture: `linux/amd64`.
@@ -17,7 +17,7 @@ Architecture: `linux/amd64`.
 ```bash
 docker run -d -p 8443:8443 -e PASSWORD='<choose-a-password>' \
   -v code-server-config:/config \
-  docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v2
+  docker.io/nubonativesolution/pcom-du-code-server:4.108.2-v3
 ```
 
 > **Warning:** without `PASSWORD` or `HASHED_PASSWORD`, code-server starts with
@@ -48,7 +48,7 @@ Command Palette (stored securely, never shown again), or set the environment var
 | --- | --- |
 | `NNP_CODEGEN_API_KEY` | LLM API key (used when none is stored) |
 | `NNP_MCP_BASE_URL` | MCP endpoint (default `http://localhost:8000/comp/mcp`) |
-| `NNP_RAG_URL` | RAG endpoint (default `http://localhost:8001/ask`) |
+| `NNP_RAG_URL` | Optional RAG endpoint; RAG is skipped when unset |
 
 ## Credits and license
 
