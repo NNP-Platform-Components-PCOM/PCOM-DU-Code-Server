@@ -152,8 +152,8 @@ COPY code-server-extension.txt /
 RUN while read -r EXT; do /app/code-server/bin/code-server --extensions-dir /config/extensions --install-extension $EXT; done <code-server-extension.txt
 
 # install the NNP codegen extension from its public GitHub release (checksum verified, no marketplace needed)
-ARG NNP_CODEGEN_VERSION=0.1.1
-ADD --checksum=sha256:629b13f7c42e603212b0d9122852737dbc6a772110c85131187135842ee82ec8 \
+ARG NNP_CODEGEN_VERSION=0.2.0
+ADD --checksum=sha256:cdefdc030e030c3fc4742f76f1ce53900da899b948b7b03aa4161fd89699bca1 \
     https://github.com/NNP-Platform-Components-PCOM/PCOM-DEV-NNP-Codegen-Extension/releases/download/v${NNP_CODEGEN_VERSION}/nnp-codegen-extn-${NNP_CODEGEN_VERSION}.vsix /tmp/nnp-codegen-extn.vsix
 RUN /app/code-server/bin/code-server --extensions-dir /config/extensions --install-extension /tmp/nnp-codegen-extn.vsix \
  && rm -f /tmp/nnp-codegen-extn.vsix
