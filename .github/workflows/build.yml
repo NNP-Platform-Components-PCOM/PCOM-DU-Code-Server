@@ -1,0 +1,28 @@
+name: build-and-publish
+
+# Thin caller: build, publish, sign and scan live in the shared PCOM-CICD pipeline.
+# linux/amd64 only: the downloaded tooling is amd64.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write        # cosign keyless signing
+  security-events: write # SARIF upload to the Security tab
+
+jobs:
+  pipeline:
+    uses: NNP-Platform-Components-PCOM/PCOM-CICD/.github/workflows/container-pipeline.yml@main
+    secrets: inherit
+    with:
+      image-name: pcom-du-code-server
+      image-version: "4.108.2-v1"
+      platforms: linux/amd64
